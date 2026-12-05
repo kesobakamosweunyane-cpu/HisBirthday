@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="birthday-page">
+    <div class="birthday-content">
+   <div class="confetti-container">
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>♡</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>♡</span>
+</div>     
+<div class="birthday-name">
+    <p class="birthday-label">HAPPY BIRTHDAY</p>
+    <h1>Siya ♡</h1>
+</div>
+<div class="birthday-decoration">✦ &nbsp; ♡ &nbsp; ✦</div>
+<p class="birthday-message">
+    Today is all about you. ♡
+</p>
+<button id="openBirthdayLetter" class="birthday-open-button">
+    Open your birthday letter ♡
+</button>
+<div class="birthday-letter">
+    <p>Another year of you, and I'm glad the world gets to have you in it.</p>
+
+    <p>I hope this new year of your life brings you happiness, peace, growth, and so many reasons to smile. I hope you get to experience the things you've been wishing for, and that life surprises you in the most beautiful ways.</p>
+
+    <p>You deserve good things, not just today, but on ordinary days too. I hope you never forget that.</p>
+
+    <p>Thank you for being you, for the laughs, the late-night calls, the random TikToks, and all the little moments that have become special to me.</p>
+
+    <p>I'm rooting for you, always. Happy birthday. ♡</p>
+</div>
+
+<div class="fortune-section">
+    <h2>A little fortune for your new year ✨</h2>
+    <p>Let's see what this new chapter has in store for you.</p>
+
+    <button id="fortuneButton">Reveal my fortune</button>
+
+    <p id="fortuneMessage"></p>
+</div>
+   <div class="final-surprise">
+    <p>And... there's one more thing. ♡</p>
+    <a href="surprise.html" class="surprise-button">Ya bofelo for real... ♡</a>
+</div>
+
+<button class="next-page-button" onclick="window.location.href='waiting.html'">
+    ← Back
+</button>
+</main>
+
+<script>
+    const openLetterButton = document.getElementById("openBirthdayLetter");
+    const birthdayLetter = document.querySelector(".birthday-letter");
+
+    if (openLetterButton && birthdayLetter) {
+        openLetterButton.addEventListener("click", function () {
+            birthdayLetter.classList.add("show");
+            openLetterButton.style.display = "none";
+        });
+    }
+</script>
+
+<script>
+    const fortunes = [
+        "A new opportunity may find its way to you. Be ready to embrace it.",
+        "You are allowed to take your time. You don't have to rush your life.",
+        "Something you've been working towards is worth being patient for. Keep going.",
+        "This year, may you find happiness in places you never thought to look.",
+        "You will surprise yourself with how much you are capable of.",
+        "Not every day will be extraordinary, but there will be extraordinary moments in ordinary days.",
+        "May this year bring you more laughter, more peace, and fewer things to worry about.",
+        "Your future is not something to fear. There are still so many good things ahead of you.",
+        "Give yourself credit for how far you've come, even if you're not where you want to be yet.",
+        "May you have the courage to try, the patience to grow, and the freedom to enjoy life."
+    ];
+
+    const fortuneButton = document.getElementById("fortuneButton");
+    const fortuneMessage = document.getElementById("fortuneMessage");
+
+    if (fortuneButton && fortuneMessage) {
+        fortuneButton.addEventListener("click", function () {
+            const randomIndex = Math.floor(Math.random() * fortunes.length);
+
+            fortuneMessage.textContent = fortunes[randomIndex];
+            fortuneMessage.classList.remove("show");
+
+            void fortuneMessage.offsetWidth;
+
+            fortuneMessage.classList.add("show");
+        });
+    }
+</script>
+
+</button>
+</div>
+<script>
+    const birthdayDate = new Date("December 15, 2026 00:00:00").getTime();
+    const today = new Date().getTime();
+
+    if (today < birthdayDate) {
+        document.querySelector(".birthday-content").innerHTML = `
+            <div class="birthday-decoration">✦ &nbsp; ♡ &nbsp; ✦</div>
+            <h1>Not yet, my love. ♡</h1>
+            <p class="birthday-message">
+                Some things are worth waiting for.
+                Come back on your day. ❤️
+            </p>
+        `;
+    }
+</script>
+</body>
+</html>
